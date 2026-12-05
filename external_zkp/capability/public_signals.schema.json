@@ -1,0 +1,6 @@
+{
+  "schemaVersion":"M1PublicSignals/2026.08-v1",
+  "order":["statementDigest_0","statementDigest_1","statementDigest_2","statementDigest_3","modelCommitment_0","modelCommitment_1","modelCommitment_2","modelCommitment_3","benchmarkRoot_0","benchmarkRoot_1","benchmarkRoot_2","benchmarkRoot_3","evaluatorVersion_0","evaluatorVersion_1","evaluatorVersion_2","evaluatorVersion_3","policyID_0","policyID_1","policyID_2","policyID_3","scoreEncodingHash_0","scoreEncodingHash_1","scoreEncodingHash_2","scoreEncodingHash_3","scoreCommitment_0","scoreCommitment_1","scoreCommitment_2","scoreCommitment_3","evaluationTranscriptDigest_0","evaluationTranscriptDigest_1","evaluationTranscriptDigest_2","evaluationTranscriptDigest_3","threshold"],
+  "bytes32Mapping":"four big-endian uint64 limbs; no field reduction",
+  "publicSignalCount":33
+}

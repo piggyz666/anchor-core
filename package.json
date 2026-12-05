@@ -1,0 +1,7 @@
+{
+  "name": "anchor-core",
+  "private": true,
+  "dependencies": {"circomlib": "2.0.5", "solc": "0.8.19"},
+  "devDependencies": {"snarkjs": "0.7.6"},
+  "overrides": {"tmp": "0.2.7", "underscore": "1.13.8"}
+}

@@ -1,0 +1,51 @@
+{
+  "description": "Invented integer ticks for a Full-window walkthrough. Each event comes from a different toy participant.",
+  "cases": [
+    {
+      "id": "collect-through-deadline",
+      "deadlineTick": 7,
+      "quorum": 2,
+      "events": [
+        {"atTick": 1, "valid": true},
+        {"atTick": 2, "valid": true},
+        {"atTick": 6, "valid": true},
+        {"atTick": 8, "valid": true}
+      ],
+      "expectedEvidenceCount": 3,
+      "expectedOutcome": "COMPLETE"
+    },
+    {
+      "id": "exact-deadline",
+      "deadlineTick": 4,
+      "quorum": 2,
+      "events": [
+        {"atTick": 1, "valid": true},
+        {"atTick": 4, "valid": true}
+      ],
+      "expectedEvidenceCount": 2,
+      "expectedOutcome": "COMPLETE"
+    },
+    {
+      "id": "late-response",
+      "deadlineTick": 5,
+      "quorum": 2,
+      "events": [
+        {"atTick": 2, "valid": true},
+        {"atTick": 6, "valid": true}
+      ],
+      "expectedEvidenceCount": 1,
+      "expectedOutcome": "VOID"
+    },
+    {
+      "id": "invalid-response",
+      "deadlineTick": 6,
+      "quorum": 2,
+      "events": [
+        {"atTick": 2, "valid": false},
+        {"atTick": 5, "valid": true}
+      ],
+      "expectedEvidenceCount": 1,
+      "expectedOutcome": "VOID"
+    }
+  ]
+}

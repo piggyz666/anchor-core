@@ -1,0 +1,3 @@
+# Include runnable project-owned verification and deployment tools.
+examples/**/*.cjs -linguist-documentation
+examples/fisco/src/main/java/DeployFromAbi.java -linguist-documentation

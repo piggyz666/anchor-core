@@ -1,0 +1,11 @@
+{
+  "task": {
+    "alias": "LOCAL_01",
+    "source": "contract LocalFixture {\n    function value() external pure returns (uint256) {\n        return 1;\n    }\n}\n"
+  },
+  "fixed_output": {
+    "overall_verdict": "SAFE",
+    "confidence_bp": 9000,
+    "findings": []
+  }
+}

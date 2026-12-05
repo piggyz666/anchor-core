@@ -1,0 +1,39 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$id":"anchor-m1-capability-2026.08-v1-input",
+  "type":"object",
+  "additionalProperties":false,
+  "description":"Eight bytes32 values are exposed as four big-endian uint64 limbs each; threshold is the final public signal. All *_bits values are private range-checked openings.",
+  "required":["statementDigest","modelCommitment","benchmarkRoot","evaluatorVersion","policyID","scoreEncodingHash","scoreCommitment","evaluationTranscriptDigest","threshold","statementDigest_bits","modelCommitment_bits","benchmarkRoot_bits","evaluatorVersion_bits","policyID_bits","scoreEncodingHash_bits","scoreCommitment_bits","evaluationTranscriptDigest_bits","benchmark_manifest_digest_bits","active_record_bits","ground_truth_bits","prediction_bits","score_blinding_bits","score_micro"],
+  "$defs": {
+    "digest": {"type":"array","minItems":4,"maxItems":4,"items":{"type":"string","pattern":"^(0|[1-9][0-9]{0,19})$"}},
+    "bits256": {"type":"array","minItems":256,"maxItems":256,"items":{"enum":[0,1]}},
+    "bits128": {"type":"array","minItems":128,"maxItems":128,"items":{"enum":[0,1]}},
+    "score": {"type":"integer","minimum":0,"maximum":1000000}
+  },
+  "properties":{
+    "statementDigest":{"$ref":"#/$defs/digest"},
+    "modelCommitment":{"$ref":"#/$defs/digest"},
+    "benchmarkRoot":{"$ref":"#/$defs/digest"},
+    "evaluatorVersion":{"$ref":"#/$defs/digest"},
+    "policyID":{"$ref":"#/$defs/digest"},
+    "scoreEncodingHash":{"$ref":"#/$defs/digest"},
+    "scoreCommitment":{"$ref":"#/$defs/digest"},
+    "evaluationTranscriptDigest":{"$ref":"#/$defs/digest"},
+    "statementDigest_bits":{"$ref":"#/$defs/bits256"},
+    "modelCommitment_bits":{"$ref":"#/$defs/bits256"},
+    "benchmarkRoot_bits":{"$ref":"#/$defs/bits256"},
+    "evaluatorVersion_bits":{"$ref":"#/$defs/bits256"},
+    "policyID_bits":{"$ref":"#/$defs/bits256"},
+    "scoreEncodingHash_bits":{"$ref":"#/$defs/bits256"},
+    "scoreCommitment_bits":{"$ref":"#/$defs/bits256"},
+    "evaluationTranscriptDigest_bits":{"$ref":"#/$defs/bits256"},
+    "benchmark_manifest_digest_bits":{"$ref":"#/$defs/bits256"},
+    "active_record_bits":{"$ref":"#/$defs/bits256"},
+    "ground_truth_bits":{"$ref":"#/$defs/bits256"},
+    "prediction_bits":{"$ref":"#/$defs/bits256"},
+    "score_blinding_bits":{"$ref":"#/$defs/bits128"},
+    "threshold":{"$ref":"#/$defs/score"},
+    "score_micro":{"$ref":"#/$defs/score"}
+  }
+}

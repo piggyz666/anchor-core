@@ -1,0 +1,84 @@
+name: anchor-core-rq4s-smoke
+
+x-runtime: &runtime
+  image: anchor-core-rq4s-smoke:local
+  pull_policy: never
+  read_only: true
+  init: true
+  restart: "no"
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  networks: [smoke]
+
+x-agent: &agent
+  <<: *runtime
+  command: ["python", "-B", "agent.py"]
+  cpus: 0.50
+  mem_limit: 128m
+  healthcheck:
+    test: ["CMD", "python", "-B", "agent.py", "--healthcheck"]
+    interval: 2s
+    timeout: 2s
+    retries: 10
+    start_period: 3s
+
+services:
+  agent-01:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-01
+  agent-02:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-02
+  agent-03:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-03
+  agent-04:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-04
+  agent-05:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-05
+  agent-06:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-06
+  agent-07:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-07
+  agent-08:
+    <<: *agent
+    environment:
+      AGENT_ID: agent-08
+  coordinator:
+    <<: *runtime
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-B", "coordinator.py"]
+    depends_on:
+      agent-01:
+        condition: service_healthy
+      agent-02:
+        condition: service_healthy
+      agent-03:
+        condition: service_healthy
+      agent-04:
+        condition: service_healthy
+      agent-05:
+        condition: service_healthy
+      agent-06:
+        condition: service_healthy
+      agent-07:
+        condition: service_healthy
+      agent-08:
+        condition: service_healthy
+
+networks:
+  smoke:
+    internal: true
