@@ -64,3 +64,18 @@ jobs:
           curl -fsSL --retry 3 -o "$RUNNER_TEMP/anchor-m1-groth16.zkey" \
             https://github.com/piggyz666/anchor-core/releases/download/m1-parameters/anchor-m1-groth16.zkey
           bash ci/reproduce-linux.sh m1 "$RUNNER_TEMP/anchor-m1-groth16.zkey"
+
+  compose:
+    name: Eight-Agent Compose smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Run one fixed-input round and validate the eight Agent receipts
+        run: |
+          mkdir -p "$RUNNER_TEMP/anchor-compose-src"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/anchor-compose-src"
+          cd "$RUNNER_TEMP/anchor-compose-src"
+          bash ci/check-compose.sh

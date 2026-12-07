@@ -43,8 +43,12 @@ python -I -B examples/check_telemetry.py
 ```
 
 These checks require no third-party dependencies, model API, or chain access.
-The timing CSVs are not a record of original signed messages, and the checks do
-not recreate the live runs or regenerate the paper's policy table.
+To recompute the published timing summaries, run
+`python -I -B replay/timing_tables.py --output-dir reproduced/timing-tables --check`.
+Table 11 uses the RQ2 request slots and the eight one-Agent-withholding
+scenarios per synchronized round. Table 17 summarizes the recorded Agent- and
+round-level timings. The timing CSVs do not contain the original signed
+messages or recreate the live runs.
 
 ## Access and license
 

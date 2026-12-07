@@ -1,7 +1,7 @@
 name: anchor-core-rq4s-smoke
 
 x-runtime: &runtime
-  image: anchor-core-rq4s-smoke:local
+  image: "${ANCHOR_RQ4S_IMAGE:-anchor-core-rq4s-smoke:local}"
   pull_policy: never
   read_only: true
   init: true

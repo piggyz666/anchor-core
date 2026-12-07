@@ -13,6 +13,7 @@ case "${1:-}" in
     "$py" -I -B examples/check_core.py
     "$py" -I -B examples/check_telemetry.py
     mkdir -p reproduced
+    "$py" -I -B replay/timing_tables.py --output-dir reproduced/timing-tables --check
     "$py" -I -B replay/table13.py --output-dir reproduced/table13
     "$py" -I -B replay/rq3_supplement.py --output reproduced/rq3_supplement.json
     "$py" -I -B replay/rq2_fit_gate.py --replicates 20 --output reproduced/rq2_fit_smoke.json

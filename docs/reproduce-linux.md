@@ -15,20 +15,25 @@ python3.13 --version
 bash ci/reproduce-linux.sh core
 ```
 
-This checks the package, core example and published telemetry, replays both
-Table 13 grids and the RQ3 supplement, and smoke-tests the optional latency
-diagnostic with 20 draws per provider. Expected markers include:
+This checks the package, core example and published telemetry, recomputes
+Tables 11 and 17, replays both Table 13 grids and the RQ3 supplement, and
+smoke-tests the optional latency diagnostic with 20 draws per provider.
+Expected markers include:
 
 ```text
-PACKAGE_OK=77 checksums
+PACKAGE_OK=79 checksums
 ANCHOR_CORE_OK=
+TABLE11_REPLAY_OK=5 providers; valid-response and quorum percentiles
+TABLE17_REPLAY_OK=8 metrics; 160 Agent records; 20 round records
+TIMING_TABLES_REFERENCE_OK=Table 11 and Table 17 match at printed precision
 TABLE13_REPLAY_OK=6 original rows; 6 revised rows; 600 grid candidate rows
 GRID100_FIXED_DEADLINES_S=3,3,39,45,75,81
 RQ3_SUPPLEMENT_OK=6 same-range rows; 6 window rows; 36 VOID-cap rows; 10000 paired cluster draws
 RQ2_FIT_DIAGNOSTIC_OK=5 providers; 5 families; 20 bootstrap draws per provider
 ```
 
-Tables and diagnostic output are under `reproduced/`. The latency
+Tables and diagnostic output are under `reproduced/` (Tables 11 and 17
+are in `reproduced/timing-tables/`). The latency
 diagnostic smoke run is not an inferential result or a rerun of the historical
 model-selection step. See [replay definitions](reproduction-scope.md#table-13-definitions).
 
@@ -96,15 +101,28 @@ No trusted setup, model API key, or Agent signing key is needed for this check.
 
 ## Run the fixed-input eight-Agent demo
 
-With Docker Engine and the Docker Compose plugin running, the
-[README Compose commands](../README.md#run-eight-agents-with-docker-compose)
-also run unchanged in Bash. The expected verdict is `PASS` with eight
-distinct Agent containers. It uses local fixture inputs.
+With Docker Engine and the Docker Compose plugin running:
+
+```bash
+bash ci/check-compose.sh
+```
+
+The script builds the existing demo image with a fresh cache-free build, runs
+one round using the local fixture, and checks for eight distinct Agent
+containers. It cleans up only its own Compose project and demo image. The
+build can fetch the base image; the round uses an internal network and
+does not call an LLM API or deploy to a blockchain.
+
+```text
+RQ4S_COMPOSE_OK=1 fixed-input round; 8/8 Agents; 8 distinct containers
+```
 
 ## Continuous integration
 
-The [Ubuntu workflow](../.github/workflows/reproduce-linux.yml) uses the same
-script for the archive/replay and witness/contract jobs. Those jobs need no
-separate proving key. The workflow can also be run manually with
+The [Ubuntu workflow](../.github/workflows/reproduce-linux.yml) runs the
+archive/replay checks, witness/contract checks, and the fixed-input Compose
+round as separate jobs. They need no separate proving key or FISCO node.
+The workflow can
+also be run manually with
 **verify_released_m1** enabled; that path downloads
 and checks the asset digest before generating a proof.

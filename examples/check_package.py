@@ -8,6 +8,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
     ".github/workflows/reproduce-linux.yml",
+    "ci/check-compose.sh",
     "ci/reproduce-linux.sh",
     "docs/reproduce-linux.md",
     "benchmarks/acquisition.md",
@@ -32,6 +33,7 @@ FILES = {
     "examples/check_m1_proof.cjs",
     "examples/plan_fisco_deploy.py",
     "replay/table13.py",
+    "replay/timing_tables.py",
     "replay/rq3_supplement.py",
     "replay/rq2_fit_gate.py",
     "benchmarks/check_prepared_inputs.py",

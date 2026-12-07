@@ -5,7 +5,7 @@ messages (M2), auditable round records (M3), and an empirical deadline selector
 (OTC). This repository contains the core implementation, three protocol contracts,
 and synthetic full-window examples that run without a model API or blockchain.
 
-[Linux quick start](docs/reproduce-linux.md) · [Run the checks](#run-the-synthetic-checks) · [Table 13 replay](#replay-table-13-offline) · [M1 proof](#verify-the-m1-synthetic-example) · [Docker](#run-eight-agents-with-docker-compose) · [Artifact scope](docs/reproduction-scope.md) · [Licensing](LICENSING.md)
+[Linux quick start](docs/reproduce-linux.md) · [Run the checks](#run-the-synthetic-checks) · [Timing Tables 11 and 17](#recompute-timing-tables-11-and-17) · [Table 13 replay](#replay-table-13-offline) · [M1 proof](#verify-the-m1-synthetic-example) · [Docker](#run-eight-agents-with-docker-compose) · [Artifact scope](docs/reproduction-scope.md) · [Licensing](LICENSING.md)
 
 ## Run the synthetic checks
 
@@ -31,7 +31,7 @@ package registry; both check scripts run offline. Expected lines:
 
 ```text
 BENCHMARK_CATALOG_OK=92 entries; 12 bundled originals
-PACKAGE_OK=77 checksums
+PACKAGE_OK=79 checksums
 SYNTHETIC_QUORUM_OK=4 cases
 ANCHOR_CORE_OK=M1 score; M2 roster; M3 empty evidence; OTC synthetic deadline
 ```
@@ -54,6 +54,20 @@ and enables IR compilation for the admission contract. Expect
 `SOLIDITY_COMPILE_OK=3 source contracts; no transactions`.
 
 Check package integrity before installing dependencies or creating local outputs.
+
+## Recompute timing Tables 11 and 17
+
+From the repository root, after verifying the source archive:
+
+```text
+python -I -B replay/timing_tables.py --output-dir reproduced/timing-tables --check
+```
+
+Use `python3.13` on Linux. The script needs only Python and the three
+published timing CSVs. It writes `table11.csv` (single-Agent latency and
+quorum completion) and `table17.csv` (measured RQ4-S timings).
+`--check` verifies that the recomputed values match the manuscript at its
+printed precision. It does not rerun model calls or submit a transaction.
 
 ## Replay Table 13 offline
 
@@ -99,6 +113,9 @@ Omit `--replicates` to use 2,000 draws per provider. The 20-draw invocation
 is a smoke test, not an inferential result.
 
 ## Run eight Agents with Docker Compose
+
+On Linux, `bash ci/check-compose.sh` runs the same fixed-input round as the
+[Ubuntu CI smoke job](.github/workflows/reproduce-linux.yml).
 
 From the repository root, with Docker running:
 
@@ -156,6 +173,11 @@ proof is a separate check that requires the archived proof, its matching
 public signals and the original verification key. Generated files stay local.
 
 ## Prepare a local FISCO BCOS deployment
+
+FISCO BCOS is a separate, user-provisioned development dependency. This
+repository provides the ANCHOR contracts, deployment helper, and devnet guide;
+it does not bundle a chain node, original network configuration, or account
+credentials. No chain is needed for the offline table or Compose checks.
 
 ```powershell
 node examples/compile_contracts.cjs build/fisco --bytecode
