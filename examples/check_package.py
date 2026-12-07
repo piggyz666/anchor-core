@@ -7,6 +7,9 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 FILES = {
+    ".github/workflows/reproduce-linux.yml",
+    "ci/reproduce-linux.sh",
+    "docs/reproduce-linux.md",
     "benchmarks/acquisition.md",
     "docs/fisco-devnet.md",
     "examples/fisco/pom.xml",

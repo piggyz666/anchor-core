@@ -6,9 +6,9 @@ tools, example inputs, and original experiment evidence have distinct roles.
 
 | Item | Entry point | Verification boundary |
 | --- | --- | --- |
-| M1 circuit | Synthetic input builder, witness checker and optional local Groth16 proof runner | Exercises the packaged relation with synthetic records. Proof verification requires a compatible, locally supplied test setup. The repository ships no setup, keys or archived proof, and does not attest external model execution. |
+| M1 circuit | Synthetic input builder, witness checker and Groth16 proof runner with a [separate final proving key](reproduce-linux.md#generate-and-verify-a-new-m1-proof) | Exercises the original circuit with synthetic inputs. The proving key enables a new proof without running setup. The source archive contains no proving key or archived proof, and the check does not attest external model execution. |
 | FISCO BCOS | Solidity compilation, offline deployment plan and [devnet deployment helper](fisco-devnet.md) | The helper uses the reader's development group, signer and SDK config. The round recorder relies on chain-level write restrictions, and the optional admission step requires a matching verifier. The release includes no original chain settings or live deployment receipts. |
-| RQ2/RQ3 | Point-estimate Table 13 replay, revision supplement and latency-fit diagnostic | The replay uses the fixed empirical protocol, so historical gate criteria are not an input. The separate full-sample diagnostic does not reconstruct the historical gate. |
+| RQ2/RQ3 | Point-estimate Table 13 replay, revision supplement and latency-fit diagnostic | Recomputes the empirical-policy comparison from archived timing inputs. The fitting diagnostic is a separate analysis. |
 | Agent telemetry | Three licensed projections and an offline consistency check | 1,000 requests, 889 valid; 160 Agent slots in 20 RQ4-S rounds. Timing and outcomes are available; requests, responses and signed originals are excluded. |
 | Benchmark inputs | 92 catalog entries, 12 bundled upstream originals and local input verifier | Confirms matches to frozen case digests if the appropriate bytes are obtained independently. The 15 formal input files are not distributed. The catalog records the frozen set; it does not recreate selection from unavailable upstream variants. |
 | Docker | Eight Agents and a coordinator using a fixed input on an internal Compose network | Checks process isolation and one-round orchestration without a model API or chain. It is not the original RQ4-S deployment or a performance measurement. |
@@ -24,11 +24,10 @@ Oracle or P95 results. Oracle is a hindsight reference. The 600 withholding
 masks represent scenarios within 75 provider-rounds; they are not 600
 independent observations. The point-estimate CSVs omit confidence intervals.
 
-The historical gate concerns the decision to use a parametric distribution
-or an empirical distribution for deadline selection. Its exact criteria
-were not recovered from the archived material. The original and revised
-Table 13 replays take the empirical protocol as given, so both run without
-that gate. The separate supplementary replay uses a provider-specific training-only
+Both Table 13 replays take the study's empirical policy as an input. The
+earlier selection between a parametric model and the empirical policy is
+outside the replay scope; the archive does not provide its exact criteria.
+The separate supplementary replay uses a provider-specific training-only
 Fixed comparator with the same bounds and candidate rules as Adaptive.
 Its paired cluster intervals, held-out window sensitivities and VOID-cap
 comparisons answer a different question from either shared Fixed grid.

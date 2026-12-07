@@ -5,7 +5,7 @@ messages (M2), auditable round records (M3), and an empirical deadline selector
 (OTC). This repository contains the core implementation, three protocol contracts,
 and synthetic full-window examples that run without a model API or blockchain.
 
-[Run the checks](#run-the-synthetic-checks) · [Table 13 replay](#replay-table-13-offline) · [Docker](#run-eight-agents-with-docker-compose) · [Artifact scope](docs/reproduction-scope.md) · [Licensing](LICENSING.md)
+[Linux quick start](docs/reproduce-linux.md) · [Run the checks](#run-the-synthetic-checks) · [Table 13 replay](#replay-table-13-offline) · [M1 proof](#verify-the-m1-synthetic-example) · [Docker](#run-eight-agents-with-docker-compose) · [Artifact scope](docs/reproduction-scope.md) · [Licensing](LICENSING.md)
 
 ## Run the synthetic checks
 
@@ -25,13 +25,13 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -I -B examples/check_core.py
 ```
 
-On macOS or Linux, use `python3` for the first two commands and
-`.venv/bin/python` for the last two. Dependency installation may access a
+On Linux, use the [Bash quick start](docs/reproduce-linux.md) for the
+checks, replay, and optional proof. Dependency installation may access a
 package registry; both check scripts run offline. Expected lines:
 
 ```text
 BENCHMARK_CATALOG_OK=92 entries; 12 bundled originals
-PACKAGE_OK=74 checksums
+PACKAGE_OK=77 checksums
 SYNTHETIC_QUORUM_OK=4 cases
 ANCHOR_CORE_OK=M1 score; M2 roster; M3 empty evidence; OTC synthetic deadline
 ```
@@ -81,10 +81,11 @@ the same-range training-only Fixed comparison, window checks, paired
 intervals and VOID-cap results; its intervals are not the original submission's
 Adaptive-minus-Oracle intervals. See [definitions](docs/reproduction-scope.md#table-13-definitions).
 
-Table 13 replays the fixed empirical-policy protocol from the archived
-timing inputs; it does not rerun the historical parameter-model selection
-gate. The original gate criteria were not recovered from the archived
-material. The diagnostic below is a separate analysis.
+The public replay uses the archived timing inputs to recompute Table 13 under
+the empirical policy specified in the study. It takes that policy as an input.
+The earlier model-selection step is outside the replay scope; its exact
+criteria are not available in the archive. The fitting diagnostic below is a
+separate analysis.
 
 For the optional latency fits and full-sample bootstrap diagnostic:
 
@@ -127,19 +128,32 @@ node examples/check_m1_witness.cjs build/m1 build/m1/fixtures
 
 Expect `M1_FIXTURE_OK=4 synthetic records; 33 public signals` and
 `M1_WITNESS_OK=valid witness generated; modified score rejected`.
-These steps use the packaged circuit and synthetic scores, without
-Groth16 setup files. For an end-to-end proof test, provide a compatible
-local test zkey for this exact circuit. The zkey is a proof-system artifact,
-separate from the admission threshold, model credentials and Agent signing keys.
+These steps use the packaged circuit and synthetic scores. To generate and
+verify a new Groth16 proof without rerunning setup, use the original final
+proving key as a [separate download](https://github.com/piggyz666/anchor-core/releases/tag/m1-parameters).
+Put the downloaded `anchor-m1-groth16.zkey` next to the extracted source
+directory. The release's checksum file is also a separate download. The
+proving key is a proof-system artifact, separate from model
+credentials and Agent signing keys.
+
+On Windows, set the path and check SHA-256 before running the proof example
+(see the [Linux proof commands](docs/reproduce-linux.md#generate-and-verify-a-new-m1-proof)
+for Bash):
 
 ```powershell
+$env:ANCHOR_TEST_ZKEY = (Resolve-Path '..\anchor-m1-groth16.zkey').Path
+$expected = '7693ebd7c1a0ea585409e5f25752ad37cffe114839b1c1716a74ba7440114476'
+if ((Get-FileHash -LiteralPath $env:ANCHOR_TEST_ZKEY -Algorithm SHA256).Hash -ne $expected) {
+    throw 'M1 proving key checksum mismatch'
+}
 node examples/check_m1_proof.cjs build/m1/fixtures $env:ANCHOR_TEST_ZKEY
 ```
 
 Expected: `M1_GROTH16_OK=proof verified; changed public threshold rejected`.
-Generated witnesses, proof artifacts and setup files stay out of the repository.
-Checking an original archived proof requires its original verification key,
-proof, and matching public signals; a new test setup cannot verify that proof.
+The proof uses the synthetic fixture and checks the original M1 relation.
+It does not verify where LLM predictions came from. Verifying a historical
+proof is a separate check that requires the archived proof, its matching
+public signals and the original verification key. Generated files stay local.
 
 ## Prepare a local FISCO BCOS deployment
 

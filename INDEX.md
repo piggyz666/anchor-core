@@ -2,7 +2,7 @@
 
 | Area | Included | Outside this candidate |
 | --- | --- | --- |
-| Protocol | M1 relation and scoring, M2 authenticated messages, M3 evidence and aggregation, OTC empirical selector | Deployment settings, provider credentials, keys, and recorded proof artifacts |
+| Protocol | M1 relation and scoring, M2 authenticated messages, M3 evidence and aggregation, OTC empirical selector | Deployment settings, provider credentials, signing keys, and archived proofs. The final M1 proving key is a [separate artifact](docs/reproduce-linux.md#generate-and-verify-a-new-m1-proof). |
 | Contracts | Agent registry, capability admission interface/contract, and round-record anchor | Generated verifier and legacy deployment material |
 | Examples | Invented Full-window inputs and checks | Paper experiments and measured outcomes |
 | Contract corpora | [Per-input catalog and 12 OpenZeppelin originals](benchmarks/README.md) | Unlicensed source copies, prepared inputs, and blinded cases |
