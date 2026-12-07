@@ -50,6 +50,10 @@ scenarios per synchronized round. Table 17 summarizes the recorded Agent- and
 round-level timings. The timing CSVs do not contain the original signed
 messages or recreate the live runs.
 
+The [RQ4-S round 1 excerpt and verification notes](evidence/verification-scope.txt)
+map one archived round and its eight Agent records to these CSVs. It also
+records the outcome of the archive-side receipt and readback checks.
+
 ## Access and license
 
 The three timing CSVs are available under [CC BY 4.0](DATA_LICENSE.md).

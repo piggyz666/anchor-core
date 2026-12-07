@@ -23,7 +23,10 @@ repository license to a contract that retains its original license.
 
 The three CSV projections in [data/agent-telemetry/](data/agent-telemetry/)
 are licensed under [CC BY 4.0](data/agent-telemetry/DATA_LICENSE.md), separately
-from the software MIT license. No other file is relicensed by this notice.
+from the software MIT license. This notice applies to the three named CSVs.
+The [RQ4-S archive excerpt](data/agent-telemetry/evidence/verification-scope.txt)
+is provided separately as verification evidence; it is not an additional
+CSV covered by that data license notice.
 
 ## Upstream dependencies
 

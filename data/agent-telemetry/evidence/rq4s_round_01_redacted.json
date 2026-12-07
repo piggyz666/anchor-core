@@ -1,0 +1,178 @@
+{
+  "schema": "rq4s-redacted-round-sample",
+  "scope": "author-archive excerpt for CSV reconciliation; not an independently verifiable chain receipt",
+  "publicSnapshot": "7c3135a3fe4df34f161ceeb9f3671f2a3608f0bd",
+  "csvRowReferences": {
+    "roundMetrics": {
+      "file": "data/agent-telemetry/rq4_round_metrics.csv",
+      "dataRow": 1,
+      "roundIndex": 1
+    },
+    "agentTimings": {
+      "file": "data/agent-telemetry/rq4_agent_timings.csv",
+      "dataRows": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "roundIndex": 1,
+      "agentIndices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  },
+  "roundTimingRecord": {
+    "roundIndex": 1,
+    "selectedFullWindowSeconds": 300.0,
+    "effectiveFullWindowSeconds": 300.0988577,
+    "m1LiveReadbackMs": 21.6904,
+    "m2SignatureVerificationSumMs": 3.0784,
+    "m2AcceptancePipelineSumMs": 24.3043,
+    "aggregationMs": 0.2565,
+    "merkleConstructionMs": 8.2117,
+    "chainSubmitToFinalityMs": 487.5508,
+    "chainAnchorCallTotalMs": 674.6934,
+    "taskReleaseToChainReturnSeconds": 300.8316211,
+    "fullWallIncludingM1ReadbackSeconds": 303.3997809,
+    "status": "COMPLETED",
+    "evidenceSetSize": 8,
+    "providerCalls": 8,
+    "provenanceComplete": true,
+    "m2IsNestedInsideFullWindow": true
+  },
+  "agentTimingRecords": [
+    {
+      "roundIndex": 1,
+      "agentIndex": 1,
+      "taskReleaseToHttpSendMs": 7.0164,
+      "httpSendToFirstContentMs": 46851.6803,
+      "httpSendToLastContentMs": 48093.6171,
+      "httpSendToStreamEndMs": 48093.6862,
+      "m2PipelineStartFromReleaseMs": 48105.2692,
+      "m2AcceptanceCompleteFromReleaseMs": 48108.2135,
+      "lastContentToM2AcceptanceCompleteMs": 7.58,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 2,
+      "taskReleaseToHttpSendMs": 12.4782,
+      "httpSendToFirstContentMs": 47297.4001,
+      "httpSendToLastContentMs": 49458.0272,
+      "httpSendToStreamEndMs": 49495.2303,
+      "m2PipelineStartFromReleaseMs": 49511.6348,
+      "m2AcceptanceCompleteFromReleaseMs": 49514.5349,
+      "lastContentToM2AcceptanceCompleteMs": 44.0295,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 3,
+      "taskReleaseToHttpSendMs": 12.6937,
+      "httpSendToFirstContentMs": 52367.8965,
+      "httpSendToLastContentMs": 54588.1712,
+      "httpSendToStreamEndMs": 54647.8753,
+      "m2PipelineStartFromReleaseMs": 54664.342,
+      "m2AcceptanceCompleteFromReleaseMs": 54668.0488,
+      "lastContentToM2AcceptanceCompleteMs": 67.1839,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 4,
+      "taskReleaseToHttpSendMs": 12.8239,
+      "httpSendToFirstContentMs": 36327.9499,
+      "httpSendToLastContentMs": 38558.241,
+      "httpSendToStreamEndMs": 38558.3764,
+      "m2PipelineStartFromReleaseMs": 38574.4679,
+      "m2AcceptanceCompleteFromReleaseMs": 38577.4036,
+      "lastContentToM2AcceptanceCompleteMs": 6.3387,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 5,
+      "taskReleaseToHttpSendMs": 12.943,
+      "httpSendToFirstContentMs": 35318.8281,
+      "httpSendToLastContentMs": 37676.0885,
+      "httpSendToStreamEndMs": 37703.585,
+      "m2PipelineStartFromReleaseMs": 37724.8798,
+      "m2AcceptanceCompleteFromReleaseMs": 37727.7913,
+      "lastContentToM2AcceptanceCompleteMs": 38.7598,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 6,
+      "taskReleaseToHttpSendMs": 13.0662,
+      "httpSendToFirstContentMs": 35310.4934,
+      "httpSendToLastContentMs": 35524.4226,
+      "httpSendToStreamEndMs": 35524.611,
+      "m2PipelineStartFromReleaseMs": 35544.1635,
+      "m2AcceptanceCompleteFromReleaseMs": 35547.359,
+      "lastContentToM2AcceptanceCompleteMs": 9.8702,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 7,
+      "taskReleaseToHttpSendMs": 13.1756,
+      "httpSendToFirstContentMs": 138465.1924,
+      "httpSendToLastContentMs": 140707.8188,
+      "httpSendToStreamEndMs": 140799.5485,
+      "m2PipelineStartFromReleaseMs": 140817.5311,
+      "m2AcceptanceCompleteFromReleaseMs": 140820.5404,
+      "lastContentToM2AcceptanceCompleteMs": 99.546,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    },
+    {
+      "roundIndex": 1,
+      "agentIndex": 8,
+      "taskReleaseToHttpSendMs": 13.2772,
+      "httpSendToFirstContentMs": 43997.1117,
+      "httpSendToLastContentMs": 46130.9269,
+      "httpSendToStreamEndMs": 46191.7339,
+      "m2PipelineStartFromReleaseMs": 46211.8043,
+      "m2AcceptanceCompleteFromReleaseMs": 46214.5507,
+      "lastContentToM2AcceptanceCompleteMs": 70.3466,
+      "acceptedIntoReceiverST": true,
+      "formalEligibleByAcceptanceCompletion": true,
+      "evidenceIncluded": true
+    }
+  ],
+  "archivedReceiptChecks": {
+    "submittedNow": true,
+    "receiptSucceeded": true,
+    "receiptMatchesRoundInArchive": true,
+    "storedRecordExists": true,
+    "submittedRecordMatchesReadbackInArchive": true,
+    "submitToFinalityElapsedNs": 487550800,
+    "receiptInclusionProofAvailableInArchivedReceipt": false
+  }
+}

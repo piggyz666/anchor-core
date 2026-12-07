@@ -1,0 +1,32 @@
+RQ4-S round 1: redacted archive excerpt
+
+rq4s_round_01_redacted.json records selected relative timings and outcomes
+from one RQ4-S live round. It links the archived measurements to the public
+timing projections. The fixed public CSV snapshot is:
+https://github.com/piggyz666/anchor-core/tree/7c3135a3fe4df34f161ceeb9f3671f2a3608f0bd/data/agent-telemetry
+
+How to locate and compare the rows
+1. rq4_round_metrics.csv: join on roundIndex=1. In the fixed snapshot, this
+   is data row 1 (excluding the header). Match it to roundTimingRecord.
+2. rq4_agent_timings.csv: join on (roundIndex, agentIndex), with roundIndex=1
+   and agentIndex=1 through 8. These are data rows 1 through 8 in the snapshot.
+   Match them to agentTimingRecords. Use the keys if row order changes.
+3. Compare the fields by name. JSON Booleans correspond to true/false in the
+   CSV. Timing units are given by the Ms, Seconds and Ns suffixes.
+
+All 16 non-key round fields and all 80 non-key Agent fields match. Dividing
+the archived submit-to-finality duration, 487550800 ns, by 1000000 gives
+487.5508 ms, which equals chainSubmitToFinalityMs in the published row.
+The broader chainAnchorCallTotalMs is a separate measurement.
+
+Verification scope
+Readers can check that the excerpt's timing and outcome fields agree with
+the public rows. archivedReceiptChecks records the authors' checks on the
+successful receipt and readback, including their consistency with the
+archived round. The archived receipt does not contain an inclusion proof,
+and this excerpt does not enable independent verification against the chain.
+It covers one round, not the entire RQ4-S campaign or the provenance of model
+predictions. No contract source, request/response bodies, original receipts,
+transaction hashes, endpoints, or internal chain identifiers are included.
+
+The existing CC BY 4.0 data notice covers only the three published timing CSVs.

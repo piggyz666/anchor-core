@@ -21,7 +21,7 @@ smoke-tests the optional latency diagnostic with 20 draws per provider.
 Expected markers include:
 
 ```text
-PACKAGE_OK=79 checksums
+PACKAGE_OK=81 checksums
 ANCHOR_CORE_OK=
 TABLE11_REPLAY_OK=5 providers; valid-response and quorum percentiles
 TABLE17_REPLAY_OK=8 metrics; 160 Agent records; 20 round records

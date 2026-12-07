@@ -7,6 +7,32 @@ and synthetic full-window examples that run without a model API or blockchain.
 
 [Linux quick start](docs/reproduce-linux.md) · [Run the checks](#run-the-synthetic-checks) · [Timing Tables 11 and 17](#recompute-timing-tables-11-and-17) · [Table 13 replay](#replay-table-13-offline) · [M1 proof](#verify-the-m1-synthetic-example) · [Docker](#run-eight-agents-with-docker-compose) · [Artifact scope](docs/reproduction-scope.md) · [Licensing](LICENSING.md)
 
+## Reviewer quick start
+
+On Ubuntu, choose **Code → Download ZIP**, extract it, and open a terminal in
+the source directory. For the published-data checks, use Python 3.13:
+
+```bash
+bash ci/reproduce-linux.sh core
+```
+
+**Timing and policy results.** This recomputes Tables 11 and 17 and the
+Table 13 point estimates from the public timing data. Look for
+`TIMING_TABLES_REFERENCE_OK` and `TABLE13_REPLAY_OK`. See how an
+[RQ4-S archived round](data/agent-telemetry/evidence/verification-scope.txt)
+maps to the public CSV rows.
+
+**Eight-Agent demo.** With Docker Compose, run `bash ci/check-compose.sh`.
+Expect `RQ4S_COMPOSE_OK` for one fixed-input round with eight distinct
+Agent containers.
+
+**M1 proof.** Follow the [proof quick start](docs/reproduce-linux.md#generate-and-verify-a-new-m1-proof)
+to use the separately released, checksum-verified proving key. The script
+generates and verifies a new proof on synthetic inputs.
+
+These paths replay archived measurements or run local checks. The original
+live model and blockchain experiments are outside this quick start.
+
 ## Run the synthetic checks
 
 In GitHub, choose **Code → Download ZIP**, then extract it and open a terminal
@@ -31,7 +57,7 @@ package registry; both check scripts run offline. Expected lines:
 
 ```text
 BENCHMARK_CATALOG_OK=92 entries; 12 bundled originals
-PACKAGE_OK=79 checksums
+PACKAGE_OK=81 checksums
 SYNTHETIC_QUORUM_OK=4 cases
 ANCHOR_CORE_OK=M1 score; M2 roster; M3 empty evidence; OTC synthetic deadline
 ```

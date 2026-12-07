@@ -59,6 +59,8 @@ FILES = {
     "data/agent-telemetry/rq2_request_timings.csv",
     "data/agent-telemetry/rq4_agent_timings.csv",
     "data/agent-telemetry/rq4_round_metrics.csv",
+    "data/agent-telemetry/evidence/rq4s_round_01_redacted.json",
+    "data/agent-telemetry/evidence/verification-scope.txt",
     "examples/check_telemetry.py",
     "benchmarks/sources/openzeppelin/contracts/access/Ownable.sol",
     "benchmarks/sources/openzeppelin/contracts/access/Ownable2Step.sol",
